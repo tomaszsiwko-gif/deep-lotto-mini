@@ -1,0 +1,1 @@
+git clone https://github.com/twoja-nazwa/mini-lotto-strategia.git

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="System strategii liczbowych Mini Lotto z bazą danych w przeglądarce">
+    <meta name="keywords" content="mini lotto, strategia, liczby, generator, baza danych, lokalna baza">
+    <meta name="author" content="Mini Lotto Strategia">
+    
+    <title>MINI LOTTO - System Strategii z Bazą Danych</title>
+    
+    <!-- Open Graph dla mediów społecznościowych -->
+    <meta property="og:title" content="MINI LOTTO - System Strategii z Bazą Danych">
+    <meta property="og:description" content="Zaawansowany generator zestawów Mini Lotto z analizą statystyczną i lokalną bazą danych">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://twoja-strona.github.io/mini-lotto-strategia">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- Font Awesome dla ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- POWIADOMIENIA -->
+    <div class="notification" id="notification"></div>
+
+    <div class="container">
+        <!-- NAGŁÓWEK -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h1>MINI LOTTO STRATEGIA</h1>
+            </div>
+            <div class="data-info" id="dataInfo">
+                <i class="fas fa-database"></i> Ładowanie danych...
+            </div>
+        </header>
+
+        <!-- SUWAK STRATEGII -->
+        <section class="strategy-panel">
+            <h2><i class="fas fa-sliders-h"></i> USTAWIENIA STRATEGII</h2>
+            <div class="slider-container">
+                <div class="slider-labels">
+                    <span><i class="fas fa-chart-bar"></i> Statystyka</span>
+                    <span><i class="fas fa-random"></i> Rotacja</span>
+                </div>
+                <div class="slider-wrapper">
+                    <div class="slider-track" id="sliderTrack"></div>
+                    <input type="range" id="strategySlider" min="50" max="90" value="70" step="1" 
+                           aria-label="Proporcja strategii do rotacji">
+                </div>
+                <div class="percentage-display">
+                    <span id="statPercent">70</span>% <i class="fas fa-arrow-right"></i> <span id="rotPercent">30</span>%
+                </div>
+            </div>
+        </section>
+
+        <!-- PRZYCISKI AKCJI -->
+        <div class="buttons-container">
+            <button class="generate-btn" id="generateBtn">
+                <i class="fas fa-dice"></i> LOSUJ ZESTAW
+            </button>
+            <button class="save-btn" id="saveBtn" disabled>
+                <i class="fas fa-save"></i> ZAPISZ DO BAZY
+            </button>
+        </div>
+
+        <!-- PANEL WYNIKÓW -->
+        <section class="result-panel" aria-live="polite">
+            <h2 class="result-title">
+                <i class="fas fa-trophy"></i> WYLOSOWANY ZESTAW
+            </h2>
+            <div class="numbers-container" id="numbersContainer">
+                <!-- Kulki pojawią się tutaj -->
+            </div>
+            
+            <!-- OBRAZEK STRATEGII -->
+            <div class="result-image" id="resultImage">
+                <img src="assets/images/strategy-image.jpg" 
+                     alt="Strategia Mini Lotto - Analiza statystyczna i system liczbowy"
+                     title="System strategii liczbowych Mini Lotto">
+                <p class="image-caption">
+                    <i class="fas fa-lightbulb"></i> Strategia oparta na analizie 30 ostatnich losowań
+                </p>
+            </div>
+            
+            <div class="loading" id="loading" aria-hidden="true">
+                <div class="spinner"></div>
+                <p>Generowanie zestawu...</p>
+            </div>
+        </section>
+
+        <!-- BAZA DANYCH -->
+        <button class="database-header-btn" id="databaseToggleBtn" aria-expanded="false">
+            <span><i class="fas fa-database"></i> BAZA DANYCH</span>
+            <span class="arrow down">▼</span>
+        </button>
+
+        <section class="database-panel" id="databasePanel" aria-hidden="true">
+            <div class="database-stats" id="dbStats">
+                <i class="fas fa-chart-pie"></i> Ładowanie statystyk...
+            </div>
+            
+            <div class="database-controls">
+                <button class="db-btn export" id="exportBtn">
+                    <i class="fas fa-download"></i> Eksportuj wszystkie
+                </button>
+                <button class="db-btn import" id="importBtn">
+                    <i class="fas fa-upload"></i> Importuj dane
+                </button>
+                <button class="db-btn clear" id="clearBtn">
+                    <i class="fas fa-trash"></i> Wyczyść bazę
+                </button>
+            </div>
+            
+            <div class="entries-container" id="entriesContainer">
+                <!-- Wpisy bazy danych pojawią się tutaj -->
+            </div>
+        </section>
+
+        <!-- STOPKA -->
+        <footer class="footer">
+            <div class="update-info" id="updateInfo">
+                <i class="fas fa-sync-alt"></i> Automatyczna aktualizacja danych co 24h
+            </div>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> Informacje</h3>
+                    <p>System analizuje ostatnie 30 losowań Mini Lotto</p>
+                    <p>Wszystkie dane przechowywane lokalnie w przeglądarce</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-code"></i> Technologie</h3>
+                    <p>HTML5 • CSS3 • JavaScript ES6+</p>
+                    <p>localStorage • Responsywny design</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-shield-alt"></i> Bezpieczeństwo</h3>
+                    <p>Brak połączenia z serwerem</p>
+                    <p>Dane nigdzie nie są wysyłane</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 MINI LOTTO STRATEGIA | 
+                   <a href="https://github.com/twoja-nazwa/mini-lotto-strategia" target="_blank" 
+                      aria-label="GitHub repozytorium">
+                      <i class="fab fa-github"></i> GitHub
+                   </a> | 
+                   <a href="#" id="resetBtn" aria-label="Resetuj aplikację">
+                      <i class="fas fa-redo"></i> Reset
+                   </a>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODAL IMPORTU -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-upload"></i> Import danych</h2>
+            <p>Wklej dane wyeksportowane wcześniej z aplikacji:</p>
+            <textarea id="importData" placeholder="Wklej tutaj dane w formacie tekstowym..."></textarea>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" id="cancelImport">
+                    <i class="fas fa-times"></i> Anuluj
+                </button>
+                <button class="modal-btn import" id="confirmImport">
+                    <i class="fas fa-check"></i> Importuj
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
